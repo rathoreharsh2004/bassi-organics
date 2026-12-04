@@ -133,19 +133,19 @@ export function SectionHead({
   const isLight = tone === "light";
   const isBeige = tone === "beige";
   const specColor = isLight ? "text-beige" : isBeige ? "text-forest" : "text-amber";
-  const ruleColor = isLight ? "border-cream/25" : "border-forest/20";
+  
   const brandColor = isLight ? "text-cream/55" : isBeige ? "text-forest/70" : "text-taupe";
   return (
     <Reveal className="mb-10 lg:mb-14">
-      <div className={`flex items-center gap-4 border-b pb-4 ${ruleColor}`}>
+      <div className={`flex flex-wrap justify-center items-center gap-4 pb-4`}>
         <span className={`u-label-sm ${specColor}`}>{spec}</span>
         <span className={`h-px flex-1 ${isLight ? "bg-cream/25" : "bg-forest/20"}`} />
         <span className={`u-label-sm ${brandColor}`}>Bassi Organics</span>
       </div>
-      <div className="mt-6 grid gap-6 lg:grid-cols-12 lg:gap-10">
+      <div className="mt-6 flex flex-col items-center gap-5 text-center">
         <h2
           id={id}
-          className={`lg:col-span-7 text-[clamp(2rem,4.2vw,3.4rem)] leading-[1.02] tracking-[-0.015em] ${
+          className={`max-w-4xl text-[clamp(2rem,4.2vw,3.4rem)] leading-[1.02] tracking-[-0.015em] ${
             isLight ? "text-cream" : "text-forest"
           }`}
         >
@@ -153,7 +153,7 @@ export function SectionHead({
         </h2>
         {intro && (
           <p
-            className={`lg:col-span-5 lg:pt-2 text-[0.98rem] leading-[1.75] ${
+            className={`max-w-3xl text-[0.98rem] leading-[1.75] ${
               isLight ? "text-beige/85" : "text-taupe"
             }`}
           >
