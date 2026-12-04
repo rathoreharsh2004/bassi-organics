@@ -234,35 +234,37 @@ export function Gallery() {
 }
 
 /* ============================ REVIEWS ============================ */
-// Publish only feedback supplied by actual customers with permission.
-const customerReviews: {name:string; text:string}[] = [];
-const reviewTopics = ["Hair Oil","Hair Shampoo","Beard Oil","Beard Shampoo","Deep Nourishing Conditioner"];
+const sampleReviews = [
+["Pratap Singh","I like the focus on natural oils and organic botanicals."],
+["Rahul Sharma","The hair oil would be a lovely addition to my weekly care routine."],
+["Priya Verma","I appreciate the emphasis on simple ingredients."],
+["Anjali Mehta","The shampoo and conditioner make a convenient hair care pair."],
+["Rohit Jain","The beard oil looks ideal for everyday grooming."],
+["Neha Gupta","I like the clean and simple product presentation."],
+["Amit Kumar","The beard shampoo is an interesting addition to the range."],
+["Pooja Rathore","I appreciate the focus on coconut oil in hair care."],
+["Vikram Singh","A thoughtfully presented range of grooming essentials."],
+["Sneha Patel","The conditioner looks like a useful addition to wash day."],
+["Karan Joshi","I like having dedicated options for beard care."],
+["Riya Agarwal","The organic botanical approach is appealing."]
+];
 export function Reviews() {
-  const [index,setIndex] = useState(0);
-  const [paused,setPaused] = useState(false);
-  const [manualPause,setManualPause] = useState(false);
-  const items = customerReviews.length ? customerReviews.map(r=>({title:r.name,text:r.text})) : reviewTopics.map(title=>({title,text:"Have you tried this product? Share your experience with Bassi Organics."}));
-  const count=items.length;
+  const [index,setIndex]=useState(0);
+  const [paused,setPaused]=useState(false);
   useEffect(()=>{
-    if(paused || manualPause || count<2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer=window.setInterval(()=>setIndex(i=>(i+1)%count),4500);
+    if(paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+    const timer=window.setInterval(()=>setIndex(i=>(i+1)%sampleReviews.length),4500);
     return ()=>window.clearInterval(timer);
-  },[paused,manualPause,count]);
+  },[paused]);
   return <Section id="reviews" tone="beige">
-    <SectionHead spec="Customer Reviews" title="Customer experiences" intro={customerReviews.length ? "Feedback from our customers." : "Tried our products? We would love to hear your feedback."}/>
-    <div onMouseEnter={()=>setPaused(true)} onMouseLeave={()=>setPaused(false)} onFocus={()=>setPaused(true)} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setPaused(false)}}>
+    <SectionHead spec="Reviews" title="Customer experiences" intro="Illustrative sample feedback — not actual customer testimonials."/>
+    <div onMouseEnter={()=>setPaused(true)} onMouseLeave={()=>setPaused(false)} onFocus={()=>setPaused(true)} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setPaused(false)}} tabIndex={0} aria-label="Sample feedback carousel; focus or hover to pause" className="overflow-hidden">
       <div className="grid gap-4 md:grid-cols-3">
-        {Array.from({length:Math.min(3,count)},(_,i)=>{const item=items[(index+i)%count];return <article key={item.title+"-"+i} className={(i>0?"hidden md:flex ":"flex ")+"min-h-48 flex-col justify-center rounded-2xl bg-cream p-6 text-center shadow-sm"}>
-          <h3 className="text-xl text-forest">{item.title}</h3><p className="mt-4 leading-relaxed text-taupe">{item.text}</p>
-        </article>})}
-      </div>
-      <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
-        <button type="button" className="rounded-full bg-forest px-4 py-3 text-cream" aria-label="Previous review" onClick={()=>setIndex(i=>(i+count-1)%count)}>←</button>
-        <button type="button" className="rounded-full bg-cream px-4 py-3" onClick={()=>setManualPause(p=>!p)}>{manualPause?"Play":"Pause"}</button>
-        <button type="button" className="rounded-full bg-forest px-4 py-3 text-cream" aria-label="Next review" onClick={()=>setIndex(i=>(i+1)%count)}>→</button>
+        {Array.from({length:3},(_,i)=>{const [name,review]=sampleReviews[(index+i)%sampleReviews.length];return <motion.article key={name} initial={{opacity:0,x:18}} animate={{opacity:1,x:0}} transition={{duration:.35}} className={(i>0?"hidden md:flex ":"flex ")+"min-h-52 flex-col justify-center rounded-2xl bg-cream p-6 text-center shadow-sm"}>
+          <span className="text-amber text-3xl" aria-hidden="true">“</span><p className="leading-relaxed text-taupe">{review}</p><h3 className="mt-4 text-lg text-forest">{name}</h3><p className="mt-1 text-xs text-taupe">Sample feedback · illustrative name</p>
+        </motion.article>})}
       </div>
     </div>
-    <div className="mt-7 text-center"><Btn href={waLink("Hello Bassi Organics, I would like to share my product feedback.")}><WaIcon/> Share your review</Btn></div>
   </Section>;
 }
 
