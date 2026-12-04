@@ -547,7 +547,8 @@ export function Footer() {
 
               <p className="u-label-sm mt-8 text-beige-deep">Elsewhere</p>
               <ul className="mt-4 grid gap-2.5">
-                {["Instagram", "Facebook", "YouTube"].map((s) => (
+                <li><a href="https://www.instagram.com/bassiorganics/" target="_blank" rel="noopener noreferrer" className="link-underline text-[0.95rem] text-cream/75 hover:text-beige">Instagram · @bassiorganics</a></li>
+                {["Facebook", "YouTube"].map((s) => (
                   <li key={s} className="flex items-baseline gap-3 text-[0.95rem] text-cream/45">
                     <span>{s}</span>
                     <span className="u-label-sm text-cream/35">link to be added</span>
