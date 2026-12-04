@@ -47,7 +47,7 @@ export function Header() {
   return (
     <>
       <header
-        className={`fixed left-0 right-0 top-0 z-50 border-b transition-all duration-300 lg:left-16 ${
+        className={`fixed left-0 right-0 top-0 z-50 border-b transition-all duration-300  ${
           scrolled ? "border-forest/20 bg-cream/95 backdrop-blur-sm" : "border-forest/10 bg-cream"
         }`}
       >
@@ -182,73 +182,14 @@ export function Header() {
 }
 
 export function Hero() {
-  return (
-    <section id="home" className="relative border-b border-forest/20">
-      <div className="grid lg:min-h-[calc(100vh-5rem)] lg:grid-cols-[44%_56%]">
-        {/* image plate — right-hand page of the catalogue */}
-        <div className="relative order-1 h-[46vh] min-h-[300px] border-b border-forest/25 lg:order-2 lg:h-auto lg:border-b-0 lg:border-l">
-          <img
-            src={IMAGES.hero}
-            alt="Coconut, fresh botanical leaves and a bottle of golden organic hair oil arranged on cream paper"
-            className="plate-img absolute inset-0 h-full w-full object-cover object-center"
-            loading="eager"
-            decoding="async"
-          />
-        </div>
-
-        {/* label panel — left-hand page */}
-        <div className="order-2 flex items-center bg-cream px-5 py-12 sm:px-8 lg:order-1 lg:py-14">
-          <div className="plate w-full px-6 py-9 sm:px-10 sm:py-12">
-            <div className="flex items-center gap-4">
-              <Logo className="h-10 w-10 sm:h-12 sm:w-12" />
-              <span className="h-px flex-1 bg-forest/25" />
-            </div>
-
-            <p className="u-label mt-8 text-taupe">Organic hair care · coconut oil base</p>
-
-            <h1 className="mt-5 text-[clamp(2.35rem,4.4vw,4.3rem)] font-semibold leading-[0.98] tracking-[-0.02em] text-forest">
-              Hair care rooted in
-              <span className="italic text-amber"> coconut oil </span>
-              and whole herbs.
-            </h1>
-
-            <p className="mt-6 max-w-[46ch] text-[1.02rem] leading-[1.75] text-taupe">
-              Bassi Organics makes two things, carefully — a coconut-oil-based organic hair oil
-              and an organic shampoo. Short ingredient lists, small batches, and the full
-              declaration in your hands before you order.
-            </p>
-
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Btn href="#products">Shop Products</Btn>
-              <Btn
-                href={waLink(
-                  "Hello Bassi Organics, I saw your website and would like to order. Please share available products, pack sizes and price.",
-                )}
-                variant="outline"
-              >
-                <WaIcon /> WhatsApp Order
-              </Btn>
-            </div>
-
-            <dl className="mt-10 grid grid-cols-3 gap-4 border-t border-forest/20 pt-6">
-              {[
-                ["05", "Products"],
-                ["01", "Base ingredient"],
-                ["Direct", "Ordered from us"],
-              ].map(([k, v]) => (
-                <div key={v}>
-                  <dt className="font-display text-2xl font-semibold text-forest">{k}</dt>
-                  <dd className="u-label-sm mt-1 text-taupe">{v}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </div>
-      </div>
-
-
-    </section>
-  );
+  return <section id="home" className="relative isolate flex min-h-[75svh] items-center justify-center overflow-hidden bg-forest-deep px-5 py-16 text-center text-cream sm:px-10" style={{backgroundImage: `linear-gradient(rgba(22,36,27,.66),rgba(22,36,27,.68)),url('${IMAGES.hero}')`,backgroundSize:"cover",backgroundPosition:"center"}}>
+    <div className="mx-auto w-full max-w-3xl">
+      <p className="u-label text-beige">Organic hair & beard care</p>
+      <h1 className="mt-5 text-[clamp(2.2rem,6vw,4.8rem)] font-semibold leading-tight text-cream">Hair care rooted in <span className="italic text-beige">coconut oil</span> and whole herbs.</h1>
+      <p className="mx-auto mt-5 max-w-xl leading-relaxed text-cream/90">Discover five hair and beard care essentials from Bassi Organics.</p>
+      <div className="mt-8 flex flex-wrap justify-center gap-3"><Btn href="#products" variant="light">Shop Products</Btn><Btn href={waLink("Hello Bassi Organics, I would like to place an order.")} variant="light"><WaIcon/> WhatsApp Order</Btn></div>
+    </div>
+  </section>;
 }
 
 export function FloatingContacts() {
