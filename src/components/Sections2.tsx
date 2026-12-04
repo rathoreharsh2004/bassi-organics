@@ -6,7 +6,6 @@ import {
   GALLERY,
   GALLERY_NOTE,
   IMAGES,
-  REVIEWS,
   waLink,
 } from "../lib/content";
 import { Btn, Photo, Reveal, SectionHead, WaIcon } from "./ui";
@@ -235,70 +234,36 @@ export function Gallery() {
 }
 
 /* ============================ REVIEWS ============================ */
+// Publish only feedback supplied by actual customers with permission.
+const customerReviews: {name:string; text:string}[] = [];
+const reviewTopics = ["Hair Oil","Hair Shampoo","Beard Oil","Beard Shampoo","Deep Nourishing Conditioner"];
 export function Reviews() {
-  return (
-    <Section id="reviews" tone="beige">
-      <SectionHead
-        spec="Section 08 — Customer Reviews"
-        tone="beige"
-        title={
-          <>
-            Review slots,
-            <span className="italic text-amber"> held open until they are real.</span>
-          </>
-        }
-        intro="We will not publish a review we cannot attribute to a real customer. These three slots are reserved and clearly marked until verified feedback is collected with permission."
-      />
-
-      <Reveal>
-        <div className="relative mb-8 overflow-hidden border border-forest/30">
-          <Photo
-            src={IMAGES.organicFlatlay}
-            alt="Flat lay of organic preparations and botanical plants on a warm background"
-            className="aspect-[16/7] min-h-[190px] sm:aspect-[16/5]"
-          />
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(22,36,27,0.86),rgba(22,36,27,0.35)_70%,transparent)]" />
-          <div className="absolute inset-0 flex flex-col justify-center gap-3 p-5 sm:p-8">
-            <span className="w-fit bg-amber px-2.5 py-1 u-label-sm text-cream">Notice</span>
-            <p className="max-w-[46ch] text-[0.95rem] leading-relaxed text-cream sm:text-[1.02rem]">
-              Placeholder testimonials — no customer review is published on this page yet, and
-              none will be until it has been written by a real customer.
-            </p>
-          </div>
-        </div>
-      </Reveal>
-
-      <div className="grid gap-6 md:grid-cols-3">
-        {REVIEWS.map((r, i) => (
-          <Reveal key={r.meta} delay={i * 0.07}>
-            <figure className="plate flex h-full flex-col bg-cream p-6">
-              <span className="font-display text-[3.5rem] leading-[0.6] text-beige-deep">“</span>
-              <blockquote className="mt-5 flex-1 text-[1rem] leading-[1.8] text-taupe">
-                {r.text}
-              </blockquote>
-              <figcaption className="mt-6 flex items-center gap-4 border-t border-forest/20 pt-5">
-                <span className="flex h-11 w-11 items-center justify-center border border-forest/30 font-display text-lg text-forest/60">
-                  {r.initials}
-                </span>
-                <span>
-                  <span className="block text-[0.95rem] text-forest">{r.name}</span>
-                  <span className="u-label-sm mt-1 block text-amber">{r.meta}</span>
-                </span>
-              </figcaption>
-            </figure>
-          </Reveal>
-        ))}
+  const [index,setIndex] = useState(0);
+  const [paused,setPaused] = useState(false);
+  const [manualPause,setManualPause] = useState(false);
+  const items = customerReviews.length ? customerReviews.map(r=>({title:r.name,text:r.text})) : reviewTopics.map(title=>({title,text:"Have you tried this product? Share your experience with Bassi Organics."}));
+  const count=items.length;
+  useEffect(()=>{
+    if(paused || manualPause || count<2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer=window.setInterval(()=>setIndex(i=>(i+1)%count),4500);
+    return ()=>window.clearInterval(timer);
+  },[paused,manualPause,count]);
+  return <Section id="reviews" tone="beige">
+    <SectionHead spec="Customer Reviews" title="Customer experiences" intro={customerReviews.length ? "Feedback from our customers." : "Tried our products? We would love to hear your feedback."}/>
+    <div onMouseEnter={()=>setPaused(true)} onMouseLeave={()=>setPaused(false)} onFocus={()=>setPaused(true)} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setPaused(false)}}>
+      <div className="grid gap-4 md:grid-cols-3">
+        {Array.from({length:Math.min(3,count)},(_,i)=>{const item=items[(index+i)%count];return <article key={item.title+"-"+i} className={(i>0?"hidden md:flex ":"flex ")+"min-h-48 flex-col justify-center rounded-2xl bg-cream p-6 text-center shadow-sm"}>
+          <h3 className="text-xl text-forest">{item.title}</h3><p className="mt-4 leading-relaxed text-taupe">{item.text}</p>
+        </article>})}
       </div>
-
-      <Reveal delay={0.1}>
-        <p className="mt-8 max-w-[74ch] text-[0.9rem] leading-relaxed text-taupe">
-          Have you used our products? Send your feedback on WhatsApp with the batch details —
-          published reviews are shown to you for approval before they go live, with your name
-          exactly as you want it to appear.
-        </p>
-      </Reveal>
-    </Section>
-  );
+      <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+        <button type="button" className="rounded-full bg-forest px-4 py-3 text-cream" aria-label="Previous review" onClick={()=>setIndex(i=>(i+count-1)%count)}>←</button>
+        <button type="button" className="rounded-full bg-cream px-4 py-3" onClick={()=>setManualPause(p=>!p)}>{manualPause?"Play":"Pause"}</button>
+        <button type="button" className="rounded-full bg-forest px-4 py-3 text-cream" aria-label="Next review" onClick={()=>setIndex(i=>(i+1)%count)}>→</button>
+      </div>
+    </div>
+    <div className="mt-7 text-center"><Btn href={waLink("Hello Bassi Organics, I would like to share my product feedback.")}><WaIcon/> Share your review</Btn></div>
+  </Section>;
 }
 
 /* ============================ FAQ ============================ */
