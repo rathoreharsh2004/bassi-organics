@@ -150,3 +150,12 @@ select {
   scrollbar-width: none;
 }
 
+
+/* Clean editorial layout: remove decorative hairlines, retain form controls. */
+.clean-layout :is(section,header,footer,nav,article,div,dl,dt,dd,ul,ol,li,figure,figcaption,span):not(input,textarea,select) { border-width: 0 !important; }
+.clean-layout .plate::after { display:none; }
+.clean-layout .h-px { display:none; }
+.clean-layout .gap-px { gap: 1rem; background: transparent; }
+.clean-layout :is(h1,h2,h3,h4,h5,h6) { text-align:center; }
+.clean-layout .link-underline { background-image:none; }
+.clean-layout :is(button,a):focus-visible { outline:2px solid var(--color-amber); outline-offset:3px; }
