@@ -51,7 +51,7 @@ export function About() {
             <span className="italic text-amber"> and names what goes in them.</span>
           </>
         }
-        intro="Bassi Organics was founded by Shiv Pratap Singh on a plain idea: keep the line short enough to explain every bottle from memory, and hand over the ingredient list before the order, not after."
+        intro="Bassi Organics was founded by Shiv Pratap on a plain idea: keep the line short enough to explain every bottle from memory, and hand over the ingredient list before the order, not after."
       />
 
       <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
@@ -96,7 +96,7 @@ export function About() {
             <dl className="mt-10 border-t border-forest/25">
               {[
                 ["Brand", "Bassi Organics"],
-                ["Founder", "Shiv Pratap Singh"],
+                ["Founder", "Shiv Pratap"],
                 ["Products", "Hair Oil · Hair Shampoo · Beard Oil · Beard Shampoo · Conditioner"],
                 ["Base ingredient", "Coconut oil"],
                 ["Ordering", "Direct, over WhatsApp"],
@@ -324,7 +324,7 @@ export function WhyUs() {
               <div className="mt-3 border-t border-forest/15 px-2 pt-3">
                 <span className="u-label-sm text-amber">Batch Promise</span>
                 <p className="mt-1 text-[0.88rem] leading-relaxed text-taupe">
-                  Formulated in small handcrafted runs with 100% natural oils and whole herbs.
+                  Formulated in small handcrafted runs with 100% natural oils and organic botanicals.
                 </p>
               </div>
             </div>
