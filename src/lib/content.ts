@@ -11,7 +11,7 @@ import shampooWaterfallImg from "../assets/shampoo-waterfall.jpg";
  *  Brand constants
  * ------------------------------------------------------------------ */
 export const BRAND = "Bassi Organics";
-export const FOUNDER = "Shiv Pratap Singh";
+export const FOUNDER = "Shiv Pratap";
 export const PHONE_DISPLAY = "+91 90247 75584";
 export const PHONE_TEL = "+919024775584";
 export const WA_BASE = "https://wa.me/919024775584";
@@ -37,7 +37,7 @@ export const px = (id: number, w = 1400) =>
 
 export const IMAGES = {
   logo: logoImg,
-  hero: '/products/hero.png',
+  hero: '/products/ho.png',
   productOil: '/products/hairoil.png',
   productShampoo: '/products/hairshampoo.png',
   founder: founderImg,
@@ -46,7 +46,7 @@ export const IMAGES = {
   oilSpa: oilSpaImg,
   shampooLabels: shampooLabelsImg,
   shampooSteam: shampooSteamImg,
-  about: shampooWaterfallImg,
+  about: '/products/ab.png',
   shampooWaterfall: shampooWaterfallImg,
   herbMortar: px(8450505),
   herbGreen: px(4871295),
@@ -121,7 +121,7 @@ export const VIDEOS: VideoItem[] = [
     id: "v5",
     spec: "FILM 05 · BOTANICAL RITUAL",
     title: "Organic Care Ritual — Purity In Every Pour",
-    subtitle: "Whole Herbs & Traditional Slow Infusion",
+    subtitle: "organic botanicals & Traditional Slow Infusion",
     src: "./media/herbal-hair-ritual.mp4",
     poster: IMAGES.coconut,
     badge: "Traditional Method",
@@ -164,9 +164,9 @@ export const PRODUCTS: Product[] = [
     id: "hair-oil",
     spec: "SPEC. NO. 01",
     name: "Organic Hair Oil",
-    latin: "Oleum herbarium — on a coconut-oil base",
+    latin: "Organic care — coconut-oil base",
     blurb:
-      "Our coconut-oil-based hair oil, prepared with herbs in the traditional way. Built for a slow scalp massage and an unhurried wash day.",
+      "Our coconut-oil-based hair oil, prepared with botanicals in the traditional way. Built for a slow scalp massage and an unhurried wash day.",
     image: IMAGES.productOil,
     base: "Coconut oil base",
     facts: [
@@ -182,7 +182,7 @@ export const PRODUCTS: Product[] = [
     id: "shampoo",
     spec: "SPEC. NO. 02",
     name: "Organic Shampoo",
-    latin: "Sapo herbarium — gentle cleansing wash",
+    latin: "Organic care — gentle cleansing wash",
     blurb:
       "An organic wash made to follow the oil — enough to rinse the oil out without turning wash day into a stripping session.",
     image: IMAGES.productShampoo,
@@ -207,7 +207,7 @@ export const CONFIRMED_INGREDIENT = {
   common: "Coconut Oil",
   latin: "Cocus nucifera",
   role: "Base ingredient",
-  note: "Coconut oil is the foundation both products are built on — it carries the herbs and gives the oil its weight on the scalp.",
+  note: "Coconut oil is the foundation both products are built on — it carries the botanicals and gives the oil its weight on the scalp.",
   image: IMAGES.coconut,
 };
 
@@ -216,7 +216,7 @@ export const RESERVED_INGREDIENTS = [
     spec: "SPEC. NO. 02",
     label: "Organic actives — oil",
     image: IMAGES.herbMortar,
-    note: "Botanical plate reserved. The exact herbs used in the Organic Hair Oil will be listed here once confirmed by Bassi Organics.",
+    note: "Botanical plate reserved. The exact botanicals used in the Organic Hair Oil will be listed here once confirmed by Bassi Organics.",
   },
   {
     spec: "SPEC. NO. 03",
@@ -314,7 +314,7 @@ export const FOUNDER_PROFILE = {
   quote:
     "I wanted a hair-care line short enough that I could explain every bottle from memory.",
   bio: [
-    "Shiv Pratap Singh founded Bassi Organics around a simple frustration: hair-care shelves full of long ingredient lists nobody could read out loud.",
+    "Shiv Pratap founded Bassi Organics around a simple frustration: hair-care shelves full of long ingredient lists nobody could read out loud.",
     "His answer was to keep the line small — a coconut-oil-based organic hair oil and an organic shampoo — and to be ready with the full ingredient list for anyone who asks, before the order is placed.",
   ],
   placeholderNote:
@@ -322,7 +322,7 @@ export const FOUNDER_PROFILE = {
   details: [
     { k: "Role", v: "Founder & formulation oversight" },
     { k: "Origin", v: "Rajasthan, India" },
-    { k: "Commitment", v: "100% natural cold-pressed oils & whole herbs" },
+    { k: "Commitment", v: "100% natural cold-pressed oils & organic botanicals" },
   ],
 };
 
@@ -337,7 +337,7 @@ export const GALLERY = [
   { src: IMAGES.productShampoo, caption: "Organic Shampoo — bottle study", spec: "PL. V" },
   { src: IMAGES.oilSpa, caption: "Organic Hair Care — spa ritual study", spec: "PL. VI" },
   { src: IMAGES.shampooSteam, caption: "Flax Seeds Shampoo trio — steam setting", spec: "PL. VII" },
-  { src: IMAGES.blending, caption: "Herbs prepared by hand", spec: "PL. VIII" },
+  { src: IMAGES.blending, caption: "botanicals prepared by hand", spec: "PL. VIII" },
 ];
 
 /* ------------------------------------------------------------------ *
