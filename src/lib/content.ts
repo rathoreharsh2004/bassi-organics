@@ -135,15 +135,15 @@ export const VIDEOS: VideoItem[] = [
 export const NAV = [
   { id: "about", label: "About" },
   { id: "products", label: "Products" },
-  { id: "ingredients", label: "Ingredients" },
+
   { id: "why", label: "Why Us" },
-  { id: "videos", label: "Videos" },
-  { id: "howto", label: "How to Use" },
+
+
   { id: "founder", label: "Founder" },
-  { id: "gallery", label: "Gallery" },
+
   { id: "reviews", label: "Reviews" },
   { id: "faq", label: "FAQ" },
-  { id: "order", label: "Order" },
+
   { id: "contact", label: "Contact" },
 ];
 
@@ -241,14 +241,14 @@ export const RESERVED_INGREDIENTS = [
 export const WHY = [
   {
     n: "01",
-    title: "Two products, not twenty",
-    body: "We make a hair oil and a shampoo. A short line-up means each one gets the attention a short line-up deserves.",
+    title: "Five essentials for your routine",
+    body: "Explore our five hair and beard care essentials.",
     wide: true,
   },
   {
     n: "02",
     title: "Coconut oil is the base",
-    body: "Both formulas start from a coconut-oil base, the one ingredient we name up front on every product.",
+    body: "Coconut oil is a confirmed ingredient in our original hair care range.",
   },
   {
     n: "03",
@@ -377,7 +377,7 @@ export const FAQS = [
   },
   {
     q: "How many products do you sell?",
-    a: "Two: the Organic Hair Oil and the Organic Shampoo. Everything we make is on the Products section above.",
+    a: "Five: Hair Oil, Hair Shampoo, Beard Oil, Beard Shampoo and Deep Nourishing Conditioner.",
   },
   {
     q: "How do I use the hair oil and the shampoo together?",
@@ -389,7 +389,7 @@ export const FAQS = [
   },
   {
     q: "How do I place an order?",
-    a: "Use any WhatsApp button on this page. The Order & Enquiry section lets you pick the product and write a note — the message is pre-filled, so you only press send.",
+    a: "Add products to your cart, then send your order request through WhatsApp.",
   },
   {
     q: "Do you deliver, and how long does it take?",
