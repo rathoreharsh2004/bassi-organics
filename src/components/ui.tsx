@@ -75,8 +75,6 @@ export function Photo({
   alt,
   className = "",
   imgClassName = "",
-  caption,
-  spec,
   eager = false,
 }: {
   src: string;
@@ -106,12 +104,7 @@ export function Photo({
           />
         )}
       </div>
-      {(caption || spec) && (
-        <figcaption className="mt-3 flex items-baseline gap-3 text-taupe">
-          {spec && <span className="u-label-sm shrink-0 text-amber">{spec}</span>}
-          {caption && <span className="u-label-sm">{caption}</span>}
-        </figcaption>
-      )}
+
     </figure>
   );
 }
