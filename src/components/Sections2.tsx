@@ -234,34 +234,62 @@ export function Gallery() {
 }
 
 /* ============================ REVIEWS ============================ */
-const sampleReviews = [
-["Pratap Singh","I like the focus on natural oils and organic botanicals."],
-["Rahul Sharma","The hair oil would be a lovely addition to my weekly care routine."],
-["Priya Verma","I appreciate the emphasis on simple ingredients."],
-["Anjali Mehta","The shampoo and conditioner make a convenient hair care pair."],
-["Rohit Jain","The beard oil looks ideal for everyday grooming."],
-["Neha Gupta","I like the clean and simple product presentation."],
-["Amit Kumar","The beard shampoo is an interesting addition to the range."],
-["Pooja Rathore","I appreciate the focus on coconut oil in hair care."],
-["Vikram Singh","A thoughtfully presented range of grooming essentials."],
-["Sneha Patel","The conditioner looks like a useful addition to wash day."],
-["Karan Joshi","I like having dedicated options for beard care."],
-["Riya Agarwal","The organic botanical approach is appealing."]
+const suppliedReviews = [
+  [
+    "Aarav Sharma",
+    "I’ve been using the Coconut Hair Oil for the past month, and the difference in my hair texture is remarkable. It feels genuinely pure, lightweight, and non-sticky. My scalp feels much healthier, and hair fall has noticeably reduced. Truly one of the best organic products I’ve tried!"
+  ],
+  [
+    "Priya Nair",
+    "Finding a good chemical-free shampoo is tough, but the Flaxseed Shampoo exceeded all my expectations. It cleanses gently without stripping away natural moisture, leaving my curls soft, bouncy, and frizz-free. Knowing it’s 100% natural gives me complete peace of mind."
+  ],
+  [
+    "Rohan Malhotra",
+    "As someone with a thick beard, keeping it soft and itch-free was always a struggle. Their Beard Oil and Beard Shampoo combo is an absolute game-changer. The shampoo washes away buildup effortlessly, and the oil keeps my beard nourished with a subtle, earthy scent all day."
+  ],
+  [
+    "Ananya Verma",
+    "I paired the Flaxseed Shampoo with their Hair Conditioner, and my hair has never felt silkier. The conditioner detangles instantly without weighing my hair down. You can really tell they use high-quality, authentic natural ingredients instead of harsh synthetics."
+  ],
+  [
+    "Vikramaditya Joshi",
+    "Switched to this brand for my daily grooming routine, and I’m thoroughly impressed. The Coconut Hair Oil absorbs quickly and works wonders for overnight nourishment. If you’re looking for clean, reliable, and effective organic hair care, this is the brand to trust."
+  ],
+  [
+    "Sneha Kapoor",
+    "My hair was severely damaged from heat styling, so I decided to go completely natural with my routine. Using their Hair Conditioner alongside the Coconut Hair Oil has brought back so much shine and softness. Highly recommend it to anyone looking for genuine herbal care."
+  ],
+  [
+    "Kabir Mehta",
+    "The Beard Shampoo is hands down the best grooming product I’ve bought this year. Unlike regular shampoos that dry out the skin underneath, this one feels super soothing and hydrating. Followed up with a few drops of their Beard Oil, my beard looks neat and healthy."
+  ],
+  [
+    "Meera Krishnan",
+    "I love how clean and transparent this brand is. The Flaxseed Shampoo lathers nicely despite being sulfate-free and leaves my hair feeling fresh and voluminous. It’s rare to find organic products that actually deliver salon-like results at home."
+  ],
+  [
+    "Siddharth Rao",
+    "Bought the Beard Oil on a friend's recommendation, and now I'm hooked. A couple of drops go a long way in taming stray hairs and adding a natural, healthy shine without feeling greasy. Definitely sticking with this brand for all my hair and beard needs."
+  ],
+  [
+    "Divya Deshmukh",
+    "From packaging to performance, everything about this brand screams quality. I’ve been using the Coconut Hair Oil, Flaxseed Shampoo, and Hair Conditioner as a complete routine, and my hair feels stronger, thicker, and naturally lustrous. Worth every penny!"
+  ]
 ];
 export function Reviews() {
   const [index,setIndex]=useState(0);
   const [paused,setPaused]=useState(false);
   useEffect(()=>{
     if(paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-    const timer=window.setInterval(()=>setIndex(i=>(i+1)%sampleReviews.length),2500);
+    const timer=window.setInterval(()=>setIndex(i=>(i+1)%suppliedReviews.length),2500);
     return ()=>window.clearInterval(timer);
   },[paused]);
   return <Section id="reviews" tone="beige">
-    <SectionHead spec="Reviews" title="Customer experiences" intro="Example feedback (not customer testimonials)."/>
-    <div onMouseEnter={()=>setPaused(true)} onMouseLeave={()=>setPaused(false)} onFocus={()=>setPaused(true)} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setPaused(false)}} tabIndex={0} aria-label="Sample feedback carousel; focus or hover to pause" className="overflow-hidden">
+    <SectionHead spec="Reviews" title="Customer experiences" intro="Feedback supplied by Bassi Organics."/>
+    <div onMouseEnter={()=>setPaused(true)} onMouseLeave={()=>setPaused(false)} onFocus={()=>setPaused(true)} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setPaused(false)}} tabIndex={0} aria-label="Review carousel; focus or hover to pause" className="overflow-hidden">
       <div className="grid gap-4 md:grid-cols-3">
-        {Array.from({length:3},(_,i)=>{const [name,review]=sampleReviews[(index+i)%sampleReviews.length];return <motion.article key={name} initial={{opacity:0,x:18}} animate={{opacity:1,x:0}} transition={{duration:.35}} className={(i>0?"hidden md:flex ":"flex ")+"min-h-52 flex-col justify-center rounded-2xl bg-cream p-6 text-center shadow-sm"}>
-          <span className="text-amber text-3xl" aria-hidden="true">“</span><p className="leading-relaxed text-taupe">{review}</p><h3 className="mt-4 text-lg text-forest">{name}</h3>
+        {Array.from({length:3},(_,i)=>{const [name,review]=suppliedReviews[(index+i)%suppliedReviews.length];return <motion.article key={name} initial={{opacity:0,x:18}} animate={{opacity:1,x:0}} transition={{duration:.35}} className={(i>0?"hidden md:flex ":"flex ")+"min-h-52 flex-col justify-center rounded-2xl bg-cream p-6 text-center shadow-sm"}>
+          <span className="text-amber text-xl tracking-wider" aria-label="5 out of 5 stars">★★★★★</span><p className="leading-relaxed text-taupe">{review}</p><h3 className="mt-4 text-lg text-forest">{name}</h3>
         </motion.article>})}
       </div>
     </div>
