@@ -46,7 +46,7 @@ export const IMAGES = {
   oilSpa: oilSpaImg,
   shampooLabels: shampooLabelsImg,
   shampooSteam: shampooSteamImg,
-  about: '/media/ab.png',
+  about: '/media/abc.png',
   shampooWaterfall: shampooWaterfallImg,
   herbMortar: px(8450505),
   herbGreen: px(4871295),
