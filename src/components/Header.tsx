@@ -246,15 +246,18 @@ export function Hero() {
         </div>
       </div>
 
-      <a
-        href={waLink("Hello Bassi Organics, I would like to place an order.")}
-        target="_blank"
-        rel="noreferrer noopener"
-        className="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full border border-forest-deep bg-forest text-cream shadow-[0_10px_30px_rgba(22,36,27,0.28)] transition-transform duration-300 hover:scale-105 hover:bg-forest-deep"
-        aria-label="Order on WhatsApp"
-      >
-        <WaIcon className="h-6 w-6" />
-      </a>
+
     </section>
   );
+}
+
+export function FloatingContacts() {
+  const style = "flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full text-white shadow-lg transition-transform hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
+  return <div className="fixed bottom-4 right-4 z-50 flex flex-col gap-2 sm:bottom-5 sm:right-5" aria-label="Quick contact">
+    <a href="https://www.instagram.com/bassiorganics/" target="_blank" rel="noopener noreferrer" aria-label="Follow Bassi Organics on Instagram" className={style+" bg-[#C13584]"}>
+      <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <a href={`tel:${PHONE_TEL}`} aria-label="Call Bassi Organics" className={style+" bg-forest-deep"}><PhoneIcon className="h-6 w-6"/></a>
+    <a href={waLink("Hello Bassi Organics, I would like to place an order.")} target="_blank" rel="noopener noreferrer" aria-label="Order on WhatsApp" className={style+" bg-[#16834A]"}><WaIcon className="h-6 w-6"/></a>
+  </div>;
 }
