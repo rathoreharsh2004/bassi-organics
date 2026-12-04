@@ -1,6 +1,3 @@
-import heroImg from "../assets/hero.jpg";
-import productOilImg from "../assets/product-oil.jpg";
-import productShampooImg from "../assets/product-shampoo.jpg";
 import founderImg from "../assets/founder.jpg";
 import coconutImg from "../assets/coconut.jpg";
 import logoImg from "../assets/logo.png";
@@ -40,9 +37,9 @@ export const px = (id: number, w = 1400) =>
 
 export const IMAGES = {
   logo: logoImg,
-  hero: heroImg,
-  productOil: productOilImg,
-  productShampoo: productShampooImg,
+  hero: '/products/hero.png',
+  productOil: '/products/hairoil.png',
+  productShampoo: '/products/hairshampoo.png',
   founder: founderImg,
   coconut: coconutImg,
   oilNature: oilNatureImg,
