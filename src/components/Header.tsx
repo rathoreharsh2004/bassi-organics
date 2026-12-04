@@ -51,13 +51,13 @@ export function Header() {
           scrolled ? "border-forest/20 bg-cream/95 backdrop-blur-sm" : "border-forest/10 bg-cream"
         }`}
       >
-        <div className="mx-auto flex h-16 max-w-[1500px] items-center justify-between gap-6 px-5 sm:px-8 lg:h-20">
+        <div className="mx-auto flex h-16 max-w-[1500px] items-center justify-between gap-2 px-3 sm:gap-4 sm:px-8 lg:h-20">
           <a href="#home" className="group flex items-center gap-3">
             <span className="transition-transform duration-500 group-hover:scale-105">
               <Logo className="h-9 w-9 sm:h-10 sm:w-10" />
             </span>
             <span className="leading-none">
-              <span className="block font-display text-[1.05rem] font-semibold tracking-[0.14em] uppercase text-forest">
+              <span className="block font-display text-[0.85rem] sm:text-[1.05rem] font-semibold tracking-[0.08em] uppercase text-forest">
                 {BRAND}
               </span>
               <span className="u-label-sm mt-1 hidden text-taupe sm:block">
@@ -84,10 +84,10 @@ export function Header() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex shrink-0 items-center gap-2">
             <a
               href={`tel:${PHONE_TEL}`}
-              className="hidden items-center gap-2 text-forest/80 transition-colors hover:text-forest md:flex"
+              className="hidden items-center gap-2 text-forest/80 transition-colors hover:text-forest 2xl:flex"
             >
               <PhoneIcon className="h-4 w-4" />
               <span className="u-label-sm">{PHONE_DISPLAY}</span>
@@ -95,7 +95,7 @@ export function Header() {
             <Btn
               href={waLink("Hello Bassi Organics, I would like to know more about your organic hair products.")}
               variant="solid"
-              className="hidden px-5! py-3! sm:inline-flex"
+              className="hidden px-5! py-3! 2xl:inline-flex"
             >
               <WaIcon /> WhatsApp
             </Btn>
@@ -232,7 +232,7 @@ export function Hero() {
 
             <dl className="mt-10 grid grid-cols-3 gap-4 border-t border-forest/20 pt-6">
               {[
-                ["02", "Products only"],
+                ["05", "Products"],
                 ["01", "Base ingredient"],
                 ["Direct", "Ordered from us"],
               ].map(([k, v]) => (
