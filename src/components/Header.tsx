@@ -185,7 +185,7 @@ export function Hero() {
   return <section id="home" className="relative isolate flex min-h-[75svh] items-center justify-center overflow-hidden bg-forest-deep px-5 py-16 text-center text-cream sm:px-10" style={{backgroundImage: `linear-gradient(rgba(22,36,27,.66),rgba(22,36,27,.68)),url('${IMAGES.hero}')`,backgroundSize:"cover",backgroundPosition:"center"}}>
     <div className="mx-auto w-full max-w-3xl">
       <p className="u-label text-beige">BASSI ORGANICS</p>
-      <h1 className="mt-5 text-[clamp(2.2rem,6vw,4.8rem)] font-semibold leading-tight text-cream">Rooted in Nature. <span className="italic text-beige block">Crafted for You.</span></h1>
+      <h1 className="mt-5 text-[clamp(2.2rem,6vw,4.8rem)] font-semibold leading-tight text-cream">The Essence of Nature. <span className="italic text-beige block">The Promise of Care.</span></h1>
       <p className="mx-auto mt-5 max-w-xl leading-relaxed text-cream/90">Nature-inspired essentials for everyday care and lasting well-being.</p>
       <div className="mt-8 flex flex-wrap justify-center gap-3"><Btn href="#products" variant="light">Explore Our Products</Btn><Btn href={waLink("Hello Bassi Organics, I would like to place an order.")} variant="light"><WaIcon/> WhatsApp Order</Btn></div>
     </div>
