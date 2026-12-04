@@ -332,7 +332,7 @@ export function WhyUs() {
         </Reveal>
 
         <div className="lg:col-span-8">
-          <ol className="grid gap-px bg-forest/15">
+          <ol className="grid gap-4">
             {WHY.map((w, i) => (
               <li
                 key={w.n}
