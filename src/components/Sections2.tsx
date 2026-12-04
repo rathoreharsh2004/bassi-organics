@@ -253,15 +253,15 @@ export function Reviews() {
   const [paused,setPaused]=useState(false);
   useEffect(()=>{
     if(paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-    const timer=window.setInterval(()=>setIndex(i=>(i+1)%sampleReviews.length),4500);
+    const timer=window.setInterval(()=>setIndex(i=>(i+1)%sampleReviews.length),2500);
     return ()=>window.clearInterval(timer);
   },[paused]);
   return <Section id="reviews" tone="beige">
-    <SectionHead spec="Reviews" title="Customer experiences" intro="Illustrative sample feedback — not actual customer testimonials."/>
+    <SectionHead spec="Reviews" title="Customer experiences" intro="Example feedback (not customer testimonials)."/>
     <div onMouseEnter={()=>setPaused(true)} onMouseLeave={()=>setPaused(false)} onFocus={()=>setPaused(true)} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setPaused(false)}} tabIndex={0} aria-label="Sample feedback carousel; focus or hover to pause" className="overflow-hidden">
       <div className="grid gap-4 md:grid-cols-3">
         {Array.from({length:3},(_,i)=>{const [name,review]=sampleReviews[(index+i)%sampleReviews.length];return <motion.article key={name} initial={{opacity:0,x:18}} animate={{opacity:1,x:0}} transition={{duration:.35}} className={(i>0?"hidden md:flex ":"flex ")+"min-h-52 flex-col justify-center rounded-2xl bg-cream p-6 text-center shadow-sm"}>
-          <span className="text-amber text-3xl" aria-hidden="true">“</span><p className="leading-relaxed text-taupe">{review}</p><h3 className="mt-4 text-lg text-forest">{name}</h3><p className="mt-1 text-xs text-taupe">Sample feedback · illustrative name</p>
+          <span className="text-amber text-3xl" aria-hidden="true">“</span><p className="leading-relaxed text-taupe">{review}</p><h3 className="mt-4 text-lg text-forest">{name}</h3>
         </motion.article>})}
       </div>
     </div>
