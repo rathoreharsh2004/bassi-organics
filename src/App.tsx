@@ -1,40 +1,30 @@
+import { useEffect, useState } from "react";
 import { Header, Hero, SideRail } from "./components/Header";
-import { About, HowTo, Ingredients, Products, WhyUs } from "./components/Sections1";
-import { Videos } from "./components/Videos";
-import { Faq, Founder, Gallery, Reviews } from "./components/Sections2";
-import { Contact, Footer, Order } from "./components/Sections3";
+import { About, WhyUs } from "./components/Sections1";
+import { Faq, Founder, Reviews } from "./components/Sections2";
+import { Contact, Footer } from "./components/Sections3";
+import { PRODUCTS, HOW_TO, waLink } from "./lib/content";
 
-export default function App() {
-  return (
-    <div className="grain min-h-screen bg-cream">
-      <a
-        href="#about"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[90] focus:bg-forest focus:px-4 focus:py-2 focus:text-cream"
-      >
-        Skip to content
-      </a>
-
-      <SideRail />
-      <Header />
-
-      <div className="pt-16 lg:pl-16 lg:pt-20">
-        <main>
-          <Hero />
-          <About />
-          <Products />
-          <Ingredients />
-          <WhyUs />
-          <Videos />
-          <HowTo />
-          <Founder />
-          <Gallery />
-          <Reviews />
-          <Faq />
-          <Order />
-          <Contact />
-        </main>
-        <Footer />
-      </div>
-    </div>
-  );
+const catalog = [
+ ...PRODUCTS.map((p,i)=>({id:p.id,name:p.name,tag:p.latin,image:p.image,description:p.blurb,ingredients:i===0?"Coconut oil; full herbal blend available on request.":"Coconut oil; full formula available on request.",steps:HOW_TO[i].steps,note:HOW_TO[i].note,size:""})),
+ {id:"beard-oil",name:"Beard Oil",tag:"Natural beard care",image:"/products/beard-oil.jpg",description:"100% natural oil, as stated on the label.",ingredients:"Rosemary oil, castor oil, coconut oil, vitamin E.",steps:["Take a coin-sized amount and apply to beard and moustache."],note:"Store at room temperature. Avoid eye contact.",size:"30 ml"},
+ {id:"beard-shampoo",name:"Beard Shampoo",tag:"Gentle beard cleansing",image:"/products/beard-shampoo.jpg",description:"A cleansing wash for your beard care routine.",ingredients:"Amla, reetha, shikakai, flaxseed, blue lotus, coconut oil, mild shampoo base, vitamin E, glycerine and pure water. Confirm full declaration on WhatsApp.",steps:["Shake before use.","Dilute in water and apply."],note:"Store at room temperature. Avoid eye contact.",size:"50 ml"},
+ {id:"conditioner",name:"Deep Nourishing Conditioner",tag:"Nourishing hair care",image:"/products/conditioner.jpg",description:"Deep nourishing conditioner for damp hair.",ingredients:"Full ingredient declaration available on request.",steps:["Take a coin-sized amount.","Apply on damp hair.","Leave for 5 minutes and rinse."],note:"Store at room temperature. Avoid eye contact.",size:"50 ml"}
+];
+const btn="inline-flex min-h-11 items-center justify-center border border-forest bg-forest px-4 py-3 text-sm font-semibold text-cream";
+function Photo({p}:{p:typeof catalog[number]}){return <div className="aspect-square overflow-hidden bg-beige flex items-center justify-center"><img src={p.image} alt={p.name} className="h-full w-full object-contain" onError={e=>{e.currentTarget.style.display="none";e.currentTarget.parentElement?.setAttribute("data-missing","true")}}/><span className="hidden text-sm text-forest [[data-missing=true]>&]:block">Product photo coming soon</span></div>}
+export default function App(){
+ const [hash,setHash]=useState(window.location.hash);
+ const [cart,setCart]=useState<Record<string,number>>(()=>{try{const v=JSON.parse(localStorage.getItem("bassi-cart")||"{}");return Object.fromEntries(catalog.filter(p=>Number.isInteger(v[p.id])&&v[p.id]>0).map(p=>[p.id,Math.min(99,v[p.id])]))}catch{return {}}});
+ useEffect(()=>{const f=()=>setHash(window.location.hash);window.addEventListener("hashchange",f);return()=>window.removeEventListener("hashchange",f)},[]);
+ useEffect(()=>{try{localStorage.setItem("bassi-cart",JSON.stringify(cart))}catch{}},[cart]);
+ const selected=catalog.find(p=>hash==="#product/"+p.id),isCart=hash==="#cart";
+ useEffect(()=>{if(selected||isCart)window.scrollTo(0,0);else if(hash)requestAnimationFrame(()=>document.getElementById(hash.slice(1))?.scrollIntoView())},[hash,selected,isCart]);
+ const count=Object.values(cart).reduce((a,b)=>a+b,0);
+ const change=(id:string,n:number)=>setCart(c=>{const next={...c};const q=Math.min(99,(c[id]||0)+n);if(q<=0)delete next[id];else next[id]=q;return next});
+ const add=(id:string)=>{change(id,1);window.location.hash="cart"};
+ const order=["Hello Bassi Organics, I would like to order:",...catalog.filter(p=>cart[p.id]).map(p=>p.name+(p.size?" ("+p.size+")":"")+" × "+cart[p.id]),"Please confirm availability, final price and delivery details."].join("\n");
+ return <div className="grain min-h-screen bg-cream overflow-x-clip"><SideRail/><Header/><div className="pt-16 lg:pl-16 lg:pt-20"><div className="sticky top-16 lg:top-20 z-40 flex justify-end bg-cream border-b border-forest/20 px-4 py-2"><a href="#cart" className="font-semibold text-forest">Shopping cart ({count})</a></div><main className="min-w-0">
+ {selected?<section className="mx-auto max-w-6xl px-4 py-8 sm:px-8"><a href="#products" className="underline">← All products</a><div className="mt-6 grid gap-8 md:grid-cols-2"><Photo p={selected}/><div className="min-w-0"><h1 className="text-3xl sm:text-5xl">{selected.name}</h1><p className="mt-3">{selected.size} {selected.tag}</p><p className="mt-4">{selected.description}</p><button className={btn+" mt-6 w-full sm:w-auto"} onClick={()=>add(selected.id)}>Add to cart</button><h2 className="mt-8 text-2xl">Ingredients</h2><p className="mt-2">{selected.ingredients}</p><h2 className="mt-6 text-2xl">How to use</h2><ol className="mt-2 list-decimal space-y-2 pl-5">{selected.steps.map(s=><li key={s}>{s}</li>)}</ol><h2 className="mt-6 text-2xl">Care & storage</h2><p className="mt-2">{selected.note}</p></div></div></section>:isCart?<section className="mx-auto max-w-3xl px-4 py-8"><a href="#products" className="underline">← Continue shopping</a><h1 className="my-6 text-4xl">Your cart</h1>{!count?<p>Your cart is empty.</p>:<>{catalog.filter(p=>cart[p.id]).map(p=><article key={p.id} className="flex flex-wrap items-center justify-between gap-3 border-b border-forest/20 py-4"><a href={"#product/"+p.id} className="font-semibold">{p.name}</a><div className="flex items-center gap-3"><button className={btn} aria-label="Decrease quantity" onClick={()=>change(p.id,-1)}>−</button><span>{cart[p.id]}</span><button className={btn} aria-label="Increase quantity" onClick={()=>change(p.id,1)}>+</button><button className="underline" onClick={()=>change(p.id,-cart[p.id])}>Remove</button></div></article>)}<p className="my-5">{count} items · Order confirmed directly on WhatsApp.</p><a className={btn+" w-full"} href={waLink(order)} target="_blank" rel="noopener noreferrer">Order on WhatsApp</a></>}</section>:<><Hero/><About/><section id="products" className="mx-auto max-w-[1500px] px-4 py-12 sm:px-8 scroll-mt-32"><h2 className="text-center text-4xl">Our Products</h2><div className="mt-8 grid grid-cols-1 gap-5 min-[380px]:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5">{catalog.map(p=><article key={p.id} className="flex min-w-0 flex-col border border-forest/20 bg-cream p-3"><a href={"#product/"+p.id}><Photo p={p}/><h3 className="mt-4 text-xl">{p.name}</h3><p className="mt-2 text-sm">{p.tag}</p></a><a className="my-3 underline text-sm" href={"#product/"+p.id}>View details</a><button className={btn+" mt-auto w-full"} onClick={()=>add(p.id)}>Add to cart</button></article>)}</div></section><WhyUs/><Founder/><Reviews/><Faq/><Contact/></>}
+ </main><Footer/></div></div>
 }
