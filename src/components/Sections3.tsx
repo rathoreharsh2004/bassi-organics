@@ -421,7 +421,7 @@ export function Contact() {
             <div className="mb-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
               <div>
                 <div className="flex items-center gap-3">
-                  <span className="u-label-sm text-amber">Plate M — Workshop Location</span>
+                  <span className="u-label-sm text-amber">Workshop Location</span>
                   <span className="h-px w-8 bg-forest/25" />
                   <span className="u-label-sm text-taupe">Parbatsar, Rajasthan</span>
                 </div>
