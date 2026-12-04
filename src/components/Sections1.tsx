@@ -47,7 +47,7 @@ export function About() {
         spec="Section 01 — About"
         title={
           <>
-            A hair-care house that makes two products,
+            A hair and beard care house with five essentials,
             <span className="italic text-amber"> and names what goes in them.</span>
           </>
         }
@@ -97,7 +97,7 @@ export function About() {
               {[
                 ["Brand", "Bassi Organics"],
                 ["Founder", "Shiv Pratap Singh"],
-                ["Products", "Organic Hair Oil · Organic Shampoo"],
+                ["Products", "Hair Oil · Hair Shampoo · Beard Oil · Beard Shampoo · Conditioner"],
                 ["Base ingredient", "Coconut oil"],
                 ["Ordering", "Direct, over WhatsApp"],
                 ["Enquiries", "+91 90247 75584"],
